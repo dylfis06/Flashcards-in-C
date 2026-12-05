@@ -18,6 +18,9 @@ Deck *createDeck();
 void addCard(Deck *deck);
 void listCards(Deck *deck);
 void reviewCards(Deck *deck);
+int pickCard(Deck *deck);
+void editCard(Deck *deck);
+void deleteCard(Deck *deck);
 void freeDeck(Deck *deck);
 
 #endif

@@ -141,6 +141,106 @@ void reviewCards(Deck *deck){
     printf("\nYou got %d out of %d right.\n", correct, answered);
 }
 
+// Shows the cards and asks the user to pick one by its number.
+// Takes the deck.
+// Returns the spot of the card in the array, or -1 if the pick was bad.
+int pickCard(Deck *deck){
+    char buffer[100];
+
+    listCards(deck);
+    printf("Card number: ");
+    char *input = getInput(buffer, sizeof(buffer));
+    if (input == NULL){
+        return -1;
+    }
+
+    int number = atoi(input);
+    if (number < 1 || number > deck->count){
+        printf("There is no card %d.\n", number);
+        return -1;
+    }
+    return number - 1; // the array starts at 0
+}
+
+// Lets the user change the question and answer of a card.
+// Leaving one blank keeps the old one.
+// Takes the deck. Returns nothing.
+void editCard(Deck *deck){
+    char buffer[256];
+
+    if (deck->count == 0){
+        printf("No cards to edit.\n");
+        return;
+    }
+
+    int spot = pickCard(deck);
+    if (spot == -1){
+        return;
+    }
+    Flashcard *card = deck->cards + spot;
+
+    printf("New question (leave blank to keep it): ");
+    char *input = getInput(buffer, sizeof(buffer));
+    if (input == NULL){
+        return;
+    }
+    if (strlen(input) > 0){
+        char *newQuestion = copyString(input);
+        if (newQuestion == NULL){
+            printf("Could not get memory for the question.\n");
+            return;
+        }
+        free(card->question); // free the old one before we lose it
+        card->question = newQuestion;
+    }
+
+    printf("New answer (leave blank to keep it): ");
+    input = getInput(buffer, sizeof(buffer));
+    if (input == NULL){
+        return;
+    }
+    if (strlen(input) > 0){
+        char *newAnswer = copyString(input);
+        if (newAnswer == NULL){
+            printf("Could not get memory for the answer.\n");
+            return;
+        }
+        free(card->answer);
+        card->answer = newAnswer;
+    }
+
+    printf("Card updated.\n");
+}
+
+// Takes a card out of the deck and frees its memory.
+// Moves the cards after it back one spot to fill the hole.
+// Takes the deck. Returns nothing.
+void deleteCard(Deck *deck){
+    if (deck->count == 0){
+        printf("No cards to delete.\n");
+        return;
+    }
+
+    int spot = pickCard(deck);
+    if (spot == -1){
+        return;
+    }
+
+    Flashcard *card = deck->cards + spot;
+    free(card->question);
+    free(card->answer);
+
+    // slide every card after this one back by one
+    Flashcard *last = deck->cards + deck->count - 1;
+    while(card < last){
+        *card = *(card + 1);
+        card++;
+    }
+
+    deck->count--;
+    printf("Card deleted. You have %d card(s).\n", deck->count);
+}
+
 // Frees all the cards and the deck.
 // Takes the deck. Returns nothing.
 void freeDeck(Deck *deck){

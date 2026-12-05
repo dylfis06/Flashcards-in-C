@@ -51,7 +51,11 @@ int main(){
             listCards(deck);
         } else if (choice == 3){
             reviewCards(deck);
-        } else if (choice >= 4 && choice <= 7){
+        } else if (choice == 4){
+            editCard(deck);
+        } else if (choice == 5){
+            deleteCard(deck);
+        } else if (choice == 6 || choice == 7){
             printf("Coming soon!\n");
         } else if (choice != 8){
             printf("Please pick a number from 1 to 8.\n");
