@@ -17,6 +17,7 @@ typedef struct {
 Deck *createDeck();
 void addCard(Deck *deck);
 void listCards(Deck *deck);
+void reviewCards(Deck *deck);
 void freeDeck(Deck *deck);
 
 #endif

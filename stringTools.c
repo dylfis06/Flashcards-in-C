@@ -1,5 +1,7 @@
-// Functions that help with strings, like trimming and copying them.
+// Functions that help with strings, like trimming, copying, comparing,
+// and reading a line from the user.
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <ctype.h>
@@ -43,4 +45,42 @@ char *copyString(char *text){
     }
     strcpy(copy, text);
     return copy;
+}
+
+// Reads a line from the user and trims it.
+// Takes a buffer to put the line in and the size of the buffer.
+// Returns the trimmed line, or NULL if there is no more input.
+char *getInput(char *buffer, int size){
+    if (fgets(buffer, size, stdin) == NULL){
+        return NULL;
+    }
+
+    // the line was too long, throw away the rest so it doesn't
+    // show up in the next question
+    if (strchr(buffer, '\n') == NULL){
+        int c = getchar();
+        while(c != '\n' && c != EOF){
+            c = getchar();
+        }
+    }
+    return trim(buffer);
+}
+
+// Checks if two strings are the same, not caring about capital letters.
+// Takes the two strings.
+// Returns 1 if they are the same, 0 if they are not.
+int sameIgnoreCase(char *first, char *second){
+    // move both pointers one letter at a time
+    while(*first != '\0' && *second != '\0'){
+        if (tolower(*first) != tolower(*second)){
+            return 0;
+        }
+        first++;
+        second++;
+    }
+    // both strings have to end at the same spot
+    if (*first == '\0' && *second == '\0'){
+        return 1;
+    }
+    return 0;
 }

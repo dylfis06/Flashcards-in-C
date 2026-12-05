@@ -38,17 +38,20 @@ int main(){
     while(choice != 8){
         printMenu();
 
-        if (fgets(buffer, sizeof(buffer), stdin) == NULL){
+        char *input = getInput(buffer, sizeof(buffer));
+        if (input == NULL){
             choice = 8; // no more input, just quit
         } else {
-            choice = atoi(trim(buffer));
+            choice = atoi(input);
         }
 
         if (choice == 1){
             addCard(deck);
         } else if (choice == 2){
             listCards(deck);
-        } else if (choice >= 3 && choice <= 7){
+        } else if (choice == 3){
+            reviewCards(deck);
+        } else if (choice >= 4 && choice <= 7){
             printf("Coming soon!\n");
         } else if (choice != 8){
             printf("Please pick a number from 1 to 8.\n");
