@@ -1,14 +1,16 @@
 /*
 Name: Dylan Fish
 Course: COS 135
-Description: A terminal flashcard program. This file has the menu and
-main, which runs the program.
+Description: A terminal flashcard program. This file has the functions
+that run the program: printing the menu and main, which loads the cards,
+handles the menu choices, and frees everything at the end.
 */
 
 #include <stdio.h>
 #include <stdlib.h>
 #include "flashcard.h"
 #include "stringTools.h"
+#include "fileIO.h"
 
 // Prints the menu choices.
 // Takes nothing and returns nothing.
@@ -25,15 +27,27 @@ void printMenu(){
     printf("Choice: ");
 }
 
-int main(){
+// Starts the program. Loads the cards from the file, shows the menu
+// until the user quits, then frees the deck.
+// Takes the command line arguments (argv[1] is the card file name).
+// Returns 0 if everything went fine, 1 if something went wrong.
+int main(int argc, char *argv[]){
     int choice = 0;
     char buffer[100];
+
+    // need the name of the file to load and save cards
+    if (argc != 2){
+        printf("Usage: %s <card-file>\n", argv[0]);
+        return 1;
+    }
+    char *filename = argv[1];
 
     Deck *deck = createDeck();
     if (deck == NULL){
         printf("Could not make the deck.\n");
         return 1;
     }
+    loadDeck(deck, filename);
 
     while(choice != 8){
         printMenu();
@@ -55,8 +69,12 @@ int main(){
             editCard(deck);
         } else if (choice == 5){
             deleteCard(deck);
-        } else if (choice == 6 || choice == 7){
+        } else if (choice == 6){
             printf("Coming soon!\n");
+        } else if (choice == 7){
+            if (saveDeck(deck, filename)){
+                printf("Saved %d card(s) to %s.\n", deck->count, filename);
+            }
         } else if (choice != 8){
             printf("Please pick a number from 1 to 8.\n");
         }

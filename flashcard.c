@@ -1,4 +1,6 @@
-// Functions for making the deck and adding, listing, and freeing cards.
+// Functions that work on the deck of cards: making the deck, adding,
+// listing, reviewing, picking, editing, and deleting cards, and freeing
+// all the memory at the end.
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -25,8 +27,38 @@ Deck *createDeck(){
     return deck;
 }
 
-// Asks the user for a question and answer and adds the card to the deck.
+// Puts a new card with this question and answer at the end of the deck.
 // Makes the deck bigger if it is full.
+// Takes the deck, the question, and the answer.
+// Returns 1 if the card was added, 0 if there was no memory.
+int addCardToDeck(Deck *deck, char *question, char *answer){
+    // deck is full, double the space
+    if (deck->count == deck->capacity){
+        Flashcard *temp = realloc(deck->cards, sizeof(Flashcard) * deck->capacity * 2);
+        if (temp == NULL){
+            printf("Could not get more memory for cards.\n");
+            return 0;
+        }
+        deck->cards = temp;
+        deck->capacity = deck->capacity * 2;
+    }
+
+    char *newQuestion = copyString(question);
+    char *newAnswer = copyString(answer);
+    if (newQuestion == NULL || newAnswer == NULL){
+        printf("Could not get memory for the card.\n");
+        free(newQuestion);
+        free(newAnswer);
+        return 0;
+    }
+
+    deck->cards[deck->count].question = newQuestion;
+    deck->cards[deck->count].answer = newAnswer;
+    deck->count++;
+    return 1;
+}
+
+// Asks the user for a question and answer and adds the card to the deck.
 // Takes the deck. Returns nothing.
 void addCard(Deck *deck){
     char question[256];
@@ -48,30 +80,9 @@ void addCard(Deck *deck){
         return;
     }
 
-    // deck is full, double the space
-    if (deck->count == deck->capacity){
-        Flashcard *temp = realloc(deck->cards, sizeof(Flashcard) * deck->capacity * 2);
-        if (temp == NULL){
-            printf("Could not get more memory for cards.\n");
-            return;
-        }
-        deck->cards = temp;
-        deck->capacity = deck->capacity * 2;
+    if (addCardToDeck(deck, q, a)){
+        printf("Card added! You have %d card(s).\n", deck->count);
     }
-
-    char *newQuestion = copyString(q);
-    char *newAnswer = copyString(a);
-    if (newQuestion == NULL || newAnswer == NULL){
-        printf("Could not get memory for the card.\n");
-        free(newQuestion);
-        free(newAnswer);
-        return;
-    }
-
-    deck->cards[deck->count].question = newQuestion;
-    deck->cards[deck->count].answer = newAnswer;
-    deck->count++;
-    printf("Card added! You have %d card(s).\n", deck->count);
 }
 
 // Prints every card in the deck.

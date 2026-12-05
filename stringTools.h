@@ -1,3 +1,6 @@
+// The list of string helper functions: trimming, copying, reading input,
+// and comparing without caring about capital letters.
+
 #ifndef STRINGTOOLS_H
 #define STRINGTOOLS_H
 
