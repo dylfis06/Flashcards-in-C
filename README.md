@@ -2,6 +2,8 @@
 
 COS 135 Final Project, Dylan Fish
 
+**NOTE** I know the last commit before this says "next commit to check memory leaks" but I'm the goat and there were 0 memory leaks. Nothing to change. Also shout out to the github education pack for teaching me how to write awesome READMEs, check out that table of files tho...
+
 ## What the program does
 
 This is a flashcard program that runs in the terminal. You can make flashcards with a question and an answer, then review them to study. You can also list, edit, delete, and sort your cards, and save them to a file so they're still there next time.
