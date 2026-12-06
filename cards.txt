@@ -1,0 +1,15 @@
+Question: What function is used to reserve memory in C?
+Answer: malloc
+
+Question: What function gives memory back when you are done with it?
+Answer: free
+
+Question: What character ends every string in C?
+Answer: \0
+
+Question: What function makes a malloc'ed array bigger?
+Answer: realloc
+
+Question: What does fopen return if the file can't be opened?
+Answer: NULL
+

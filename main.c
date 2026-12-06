@@ -70,7 +70,7 @@ int main(int argc, char *argv[]){
         } else if (choice == 5){
             deleteCard(deck);
         } else if (choice == 6){
-            printf("Coming soon!\n");
+            sortCards(deck);
         } else if (choice == 7){
             if (saveDeck(deck, filename)){
                 printf("Saved %d card(s) to %s.\n", deck->count, filename);

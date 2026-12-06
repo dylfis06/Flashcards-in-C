@@ -1,5 +1,5 @@
 // The Flashcard and Deck structs, and the list of functions that work on
-// the deck (adding, listing, reviewing, editing, deleting, and freeing).
+// the deck (adding, listing, reviewing, editing, deleting, sorting, and freeing).
 
 #ifndef FLASHCARD_H
 #define FLASHCARD_H
@@ -25,6 +25,8 @@ void reviewCards(Deck *deck);
 int pickCard(Deck *deck);
 void editCard(Deck *deck);
 void deleteCard(Deck *deck);
+int compareCards(const void *first, const void *second);
+void sortCards(Deck *deck);
 void freeDeck(Deck *deck);
 
 #endif

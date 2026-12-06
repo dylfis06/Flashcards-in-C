@@ -1,10 +1,11 @@
 // Functions that work on the deck of cards: making the deck, adding,
-// listing, reviewing, picking, editing, and deleting cards, and freeing
-// all the memory at the end.
+// listing, reviewing, picking, editing, deleting, and sorting cards, and
+// freeing all the memory at the end.
 
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <ctype.h>
 #include "flashcard.h"
 #include "stringTools.h"
 
@@ -250,6 +251,38 @@ void deleteCard(Deck *deck){
 
     deck->count--;
     printf("Card deleted. You have %d card(s).\n", deck->count);
+}
+
+// Compares two cards by their questions for qsort, not caring about capital letters.
+// Takes pointers to the two cards (qsort sends them as void pointers).
+// Returns a negative number if the first card goes first, a positive number
+// if the second card goes first, and 0 if they are the same.
+int compareCards(const void *first, const void *second){
+    const Flashcard *cardA = first;
+    const Flashcard *cardB = second;
+    char *a = cardA->question;
+    char *b = cardB->question;
+
+    // move along both questions until the letters are different
+    while(*a != '\0' && tolower(*a) == tolower(*b)){
+        a++;
+        b++;
+    }
+    return tolower(*a) - tolower(*b);
+}
+
+// Sorts the cards A-Z by their questions using qsort.
+// Takes the deck. Returns nothing.
+void sortCards(Deck *deck){
+    if (deck->count < 2){
+        printf("Need at least 2 cards to sort.\n");
+        return;
+    }
+
+    // qsort needs the array, how many things are in it, how big each one is,
+    // and a function that says which of two things goes first
+    qsort(deck->cards, deck->count, sizeof(Flashcard), compareCards);
+    printf("Cards sorted A-Z.\n");
 }
 
 // Frees all the cards and the deck.
