@@ -54,7 +54,7 @@ Answer: malloc
 
 ## Something not explicitly taught in class
 
-2. **Checking answers without caring about capital letters:** `strcmp` says "paris" and "Paris" are different, so I wrote `sameIgnoreCase`. It moves a pointer through each string one letter at a time and compares the letters after changing them to lowercase with `tolower`. The sort uses the same idea, so "apple" and "Apple" sort together instead of all the capital letters coming first.
+
 
 ## Problems I ran into (by commit)
 
