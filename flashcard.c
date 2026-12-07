@@ -109,6 +109,7 @@ void listCards(Deck *deck){
 // Goes through every card and asks the user for the answer.
 // If the answer matches (capital letters don't matter) it counts as right.
 // If not, it shows the real answer and the user says if they got it.
+// Typing q stops the review early and shows the score so far.
 // Takes the deck. Returns nothing.
 void reviewCards(Deck *deck){
     char buffer[256];
@@ -126,10 +127,13 @@ void reviewCards(Deck *deck){
     while(card < end){
         printf("\nCard %d of %d\n", answered + 1, deck->count);
         printf("Q: %s\n", card->question);
-        printf("Your answer: ");
+        printf("Your answer (or q to quit): ");
         char *guess = getInput(buffer, sizeof(buffer));
         if (guess == NULL){
             break; // no more input
+        }
+        if (sameIgnoreCase(guess, "q")){
+            break; // the user wants to stop early
         }
 
         if (sameIgnoreCase(guess, card->answer)){
@@ -253,13 +257,12 @@ void deleteCard(Deck *deck){
     printf("Card deleted. You have %d card(s).\n", deck->count);
 }
 
-// Compares two cards by their questions for qsort, not caring about capital letters.
-// Takes pointers to the two cards (qsort sends them as void pointers).
+// Compares two cards by their questions, not caring about capital letters,
+// so "w" and "W" count as the same letter.
+// Takes pointers to the two cards.
 // Returns a negative number if the first card goes first, a positive number
 // if the second card goes first, and 0 if they are the same.
-int compareCards(const void *first, const void *second){
-    const Flashcard *cardA = first;
-    const Flashcard *cardB = second;
+int compareCards(Flashcard *cardA, Flashcard *cardB){
     char *a = cardA->question;
     char *b = cardB->question;
 
@@ -271,7 +274,7 @@ int compareCards(const void *first, const void *second){
     return tolower(*a) - tolower(*b);
 }
 
-// Sorts the cards A-Z by their questions using qsort.
+// Sorts the cards A-Z by their questions using bubble sort.
 // Takes the deck. Returns nothing.
 void sortCards(Deck *deck){
     if (deck->count < 2){
@@ -279,9 +282,25 @@ void sortCards(Deck *deck){
         return;
     }
 
-    // qsort needs the array, how many things are in it, how big each one is,
-    // and a function that says which of two things goes first
-    qsort(deck->cards, deck->count, sizeof(Flashcard), compareCards);
+    // each pass pushes the biggest card left to the end, so the
+    // last cards are already in place and don't need checking again
+    
+    for(int pass = 0; pass < deck->count - 1; pass++){
+        int swapped = 0;
+        for (int i = 0; i < deck->count - 1 - pass; i++){
+            Flashcard *card = deck->cards + i;
+            // Only swap if the next card goes first, so "w" and "W" stay together.
+            if(compareCards(card, card + 1) > 0){
+                Flashcard temp = *card;
+                *card = *(card + 1);
+                *(card + 1) = temp;
+                swapped = 1;
+            }
+        }
+        if (swapped == 0){
+            break; // Nothing moved, so the cards are already sorted
+        }
+    }
     printf("Cards sorted A-Z.\n");
 }
 

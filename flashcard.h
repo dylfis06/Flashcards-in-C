@@ -25,7 +25,7 @@ void reviewCards(Deck *deck);
 int pickCard(Deck *deck);
 void editCard(Deck *deck);
 void deleteCard(Deck *deck);
-int compareCards(const void *first, const void *second);
+int compareCards(Flashcard *cardA, Flashcard *cardB);
 void sortCards(Deck *deck);
 void freeDeck(Deck *deck);
 
